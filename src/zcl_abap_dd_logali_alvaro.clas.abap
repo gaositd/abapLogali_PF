@@ -37,11 +37,14 @@ CLASS zcl_abap_dd_logali_alvaro IMPLEMENTATION.
     DATA:ti_employees        TYPE STANDARD TABLE OF ty_employee,
          ti_employees_nested TYPE STANDARD TABLE OF ty_employee_nested.
 
+    DATA: ti_address_employee_table_type TYPE ztt_employee_address_logali.
+
     DATA: wa_employee         TYPE zst_employees_include_logali,
           wa_employee2        TYPE zst_employees_include2_logali,
           wa_employee3        TYPE zst_employees_include3_logali,
           wa_employee4        TYPE ty_employee,
-          wa_employee_nested  TYPE ty_employee_nested.
+          wa_employee_nested  TYPE ty_employee_nested,
+          wa_address_employee_table_type TYPE ZST_EMPLOYEE_ADDRESS_LOGALI.
 
     lv_first_name     = 'Ayde Cristina'.
     lv_last_name      = 'Gamez Meraz'.
@@ -101,6 +104,9 @@ CLASS zcl_abap_dd_logali_alvaro IMPLEMENTATION.
     wa_employee_nested-addres-streen_number  = '340 norte'.
     wa_employee_nested-addres-appartment     = 'N/A'.
 
+    wa_address_employee_table_type-address_id = '008'.
+    APPEND wa_address_employee_table_type TO ti_address_employee_table_type.
+
     out->write( |{ lv_first_name } { lv_last_name } { lv_job_cathegory } { lv_addressid } { lv_job_cathegory } { lv_start_date }| ).
     out->write( data = wa_employee name = 'wa_employee' ).
     out->write( data = wa_employee2 name = 'wa_employee2' ).
@@ -108,6 +114,7 @@ CLASS zcl_abap_dd_logali_alvaro IMPLEMENTATION.
     out->write( wa_employee3-address_id ).
     out->write( data = wa_employee4 name = 'wa_employee4' ).
     out->write( data = wa_employee_nested name = 'wa_employee_nested' ).
+    out->write( ti_address_employee_table_type ).
   ENDMETHOD.
 
 ENDCLASS.
